@@ -405,86 +405,300 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .quote .who b{display:block;font-size:15px;font-weight:700}
 .quote .who small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .adm-row .th .av{width:100%;height:100%;display:grid;place-items:center;background:var(--sand);color:var(--teal);font-weight:700;font-size:18px}
+
+/* ===== Studio layer (2026-11): floating pill nav, centered hero with word reveal, logo + work marquees,
+   scroll-scrub about text, numbered sections, spotlight cards, dark green CTA. Brand colors unchanged. ===== */
+:root{--r-lg:28px;--r-md:20px;--ease:cubic-bezier(.2,.7,.2,1);--deep:#022E23}
+body{background:var(--ink)}
+.sec{padding-block:clamp(80px,11vw,140px)}
+.sec + .sec{padding-top:clamp(40px,6vw,80px)}
+.grad{color:#B5772A}
+.sec-label{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--teal);background:var(--navy);border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 8px;margin-bottom:22px}
+.sec-label span{font-family:var(--f-latin);font-weight:700;font-size:12px;background:var(--teal);color:#F5F1E8;border-radius:999px;padding:2px 9px;letter-spacing:.06em}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end;gap:24px 48px;margin-bottom:36px}
+.sec-head h2{font-size:clamp(34px,5.2vw,68px);font-weight:700;line-height:1.15;margin:0;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);font-size:17px;max-width:44ch}
+@media (max-width:820px){.sec-head{grid-template-columns:1fr}}
+
+/* floating pill header */
+.hdr{position:fixed;inset:max(12px,env(safe-area-inset-top,0px)) 0 auto;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;padding-inline:var(--gut) var(--gut-r)}
+.hdr-pill{pointer-events:auto;max-width:1120px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px;padding:0 10px 0 10px;padding-inline-start:18px;background:rgba(251,249,246,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(3,68,52,.12);border-radius:999px;box-shadow:0 12px 40px -24px rgba(3,68,52,.45);transition:height .35s var(--ease),box-shadow .35s}
+.hdr.scrolled .hdr-pill{height:58px;box-shadow:0 18px 50px -22px rgba(3,68,52,.55)}
+.brand .logo{height:42px}
+.hdr .tagmark .tm-ar{font-size:18px}.hdr .tagmark .tm-en{font-size:7px}
+.nav{gap:2px}
+.nav a{font-size:15px;padding:8px 14px;position:relative}
+.nav a.on{color:var(--teal);background:rgba(3,68,52,.08)}
+.hdr-cta{padding:11px 20px}
+.menu-btn{border-radius:999px;background:var(--teal);color:#F5F1E8;border:0}
+@media (max-width:860px){
+  .hdr-pill{border-radius:24px;height:60px}
+  .nav{position:absolute;top:70px;inset-inline:0;border-radius:22px;background:rgba(251,249,246,.97);border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(3,68,52,.5);padding:10px}
+  .hdr .hdr-cta{display:none}
+}
+
+/* floating whatsapp */
+.wa-float{position:fixed;z-index:45;bottom:max(18px,env(safe-area-inset-bottom,0px));right:max(18px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:8px;text-decoration:none;color:#F5F1E8;background:var(--teal);border-radius:999px;padding:10px 18px 10px 12px;font-weight:500;font-size:15px;box-shadow:0 14px 36px -12px rgba(3,68,52,.7);transition:transform .3s var(--ease)}
+.wa-float svg{width:24px;height:24px;color:#E3A95D}
+.wa-float:hover{transform:translateY(-3px)}
+@media (max-width:560px){.wa-float span{display:none}.wa-float{padding:12px}}
+
+/* hero */
+.hero{border:0;padding-top:clamp(130px,16vw,190px);text-align:center;overflow:hidden}
+.hero::after{display:none}
+.hero-glow{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero-glow i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+.hero-glow i:first-child{width:520px;height:520px;background:#E3A95D;top:-180px;left:8%;opacity:.35}
+.hero-glow i:nth-child(2){width:620px;height:620px;background:#0B5C47;top:-140px;right:2%;opacity:.18}
+.hero-glow b{position:absolute;width:min(1100px,140vw);aspect-ratio:1;left:50%;top:-58%;transform:translateX(-50%);border-radius:50%;border:1px solid rgba(3,68,52,.12);box-shadow:0 0 0 70px rgba(3,68,52,.025),0 0 0 140px rgba(3,68,52,.02),inset 0 0 0 1px rgba(227,169,93,.18)}
+@media (prefers-reduced-motion:no-preference){.hero-glow i{animation:drift 14s ease-in-out infinite alternate}.hero-glow i:nth-child(2){animation-duration:18s;animation-direction:alternate-reverse}}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.12)}}
+.hero .wrap.hero-copy{position:relative;z-index:1;max-width:980px;padding-block:0;display:flex;flex-direction:column;align-items:center}
+.pill-badge{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:var(--teal);background:rgba(251,249,246,.8);border:1px solid var(--line);border-radius:999px;padding:7px 16px;box-shadow:0 8px 24px -16px rgba(3,68,52,.4)}
+.pill-badge i{width:8px;height:8px;border-radius:50%;background:#2FA36B;box-shadow:0 0 0 0 rgba(47,163,107,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
+.hero h1{font-size:clamp(40px,7vw,96px);line-height:1.12;max-width:16ch;margin:26px auto 0;font-weight:700;letter-spacing:-.015em}
+.hero .lede{margin:26px auto 0;max-width:56ch;font-size:clamp(17px,1.5vw,20px)}
+.hero .ctas{justify-content:center;margin-top:34px}
+.hero-meta{display:none}
+.hero .hero-copy{max-width:none}
+
+/* logo marquee */
+.logo-strip{position:relative;z-index:1;margin-top:clamp(56px,7vw,84px)}
+.logo-strip small{display:block;font-size:13px;color:var(--muted);margin-bottom:16px}
+.marq{overflow:hidden;direction:ltr;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq-track{display:flex;gap:18px;width:max-content}
+@media (prefers-reduced-motion:no-preference){.marq-track{animation:tick var(--dur,40s) linear infinite}.marq:hover .marq-track{animation-play-state:paused}.rev .marq-track{animation-direction:reverse}}
+.logo-chip{width:120px;height:76px;flex:none;border-radius:16px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;filter:grayscale(1) contrast(1.05);opacity:.75;transition:filter .3s,opacity .3s}
+.logo-chip img{width:100%;height:100%;object-fit:cover}
+.logo-chip:hover{filter:none;opacity:1}
+
+/* hero film: big rounded frame that grows on scroll */
+.hero > .wrap:last-child{position:relative;z-index:1}
+.hero-film{position:relative;inset:auto;transform:none;top:auto;height:auto;width:100%;max-width:1120px;margin:clamp(48px,6vw,72px) auto 0;aspect-ratio:var(--ar,16/9);max-height:80vh;border-radius:var(--r-lg);box-shadow:0 0 0 8px rgba(251,249,246,.8),0 0 0 9px var(--line),0 50px 100px -50px rgba(3,68,52,.6);scale:var(--s,.9);transition:scale .1s linear}
+.hero-film video{object-fit:cover}
+@media (max-width:900px){.hero{display:block}.hero-film{order:0;margin:40px 0 0;width:100%}}
+.hero:has(.hero-film[hidden]) .logo-strip{margin-bottom:20px}
+
+/* reveal: words + blocks */
+.split .w{display:inline-block;white-space:pre}
+@media (prefers-reduced-motion:no-preference){
+  .js .split .w{opacity:0;filter:blur(10px);transform:translateY(.35em);transition:opacity .7s var(--ease),filter .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i)*55ms)}
+  .js .split.in .w{opacity:1;filter:none;transform:none}
+  .js .up{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease)}
+  .js .up.in{opacity:1;transform:none;filter:none}
+  .hero h1,.hero .lede,.hero .ctas{animation:none}
+}
+
+/* about */
+.about{grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:stretch}
+.portrait{aspect-ratio:4/5;border-radius:var(--r-lg);background:linear-gradient(160deg,#E6D3B3,#F5F1E8 60%);box-shadow:0 30px 60px -40px rgba(3,68,52,.6)}
+.portrait::after{background:linear-gradient(0deg,rgba(3,68,52,.75),transparent)}
+.portrait-tag{position:absolute;z-index:2;inset-inline:18px;bottom:18px;display:flex;flex-direction:column;color:#F5F1E8}
+.portrait-tag b{font-size:22px}.portrait-tag small{font-family:var(--f-latin);font-size:12px;letter-spacing:.14em;color:#E3A95D;text-transform:uppercase}
+.about-text{display:flex;flex-direction:column;justify-content:center;gap:24px}
+.about .scrub{max-width:none;font-size:clamp(22px,2.6vw,36px);line-height:1.5;font-weight:500;color:var(--fg)}
+.scrub .w{opacity:.16;transition:opacity .25s}
+.scrub .w.lit{opacity:1}
+.about-sub{color:var(--soft);font-size:17px;max-width:52ch}
+.tools{margin-top:4px}
+.tools span{border-radius:999px;background:var(--navy)}
+@media (max-width:860px){.about{grid-template-columns:1fr}.portrait{max-width:none;aspect-ratio:1}}
+
+/* stats */
+.stats{margin-top:clamp(40px,6vw,72px)}
+.stat{border-radius:var(--r-md);text-align:start;padding:30px 28px;background:var(--navy);color:var(--fg);border:1px solid var(--line);box-shadow:none}
+.stat::after{border-color:rgba(3,68,52,.1)}
+.stat b{color:var(--teal);text-align:right;font-size:clamp(48px,6vw,72px)}
+.stat>span{color:var(--muted)}
+.stat:nth-child(2){background:var(--teal);color:#F5F1E8}
+.stat:nth-child(2) b{color:#F5F1E8}.stat:nth-child(2)>span{color:#D6E3DD}
+
+/* gallery marquee */
+.gallery{padding-block:clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:18px;overflow:hidden}
+.g-row{--dur:70s;-webkit-mask:none;mask:none}
+.g-tile{width:clamp(200px,22vw,300px);aspect-ratio:1;flex:none;border-radius:var(--r-md);overflow:hidden;background:var(--navy);border:1px solid var(--line);transition:transform .5s var(--ease)}
+.g-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.g-tile:hover{transform:scale(.97) rotate(-1deg)}
+
+/* works */
+.filters{margin-bottom:8px}
+.filters button{background:var(--navy);border-color:var(--line)}
+.grid{gap:26px}
+.card{background:var(--navy);border:1px solid var(--line);border-radius:var(--r-lg);padding:10px 10px 16px;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -36px rgba(3,68,52,.55);border-color:rgba(3,68,52,.28)}
+.thumb{border-radius:20px;box-shadow:none}
+.card-info{padding-inline:8px;align-items:center}
+.card-info h3{font-size:17px}
+.card-info span{font-family:var(--f-latin);background:var(--ink);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px}
+.card::after{content:"↖";position:absolute;top:22px;inset-inline-end:22px;z-index:3;width:42px;height:42px;border-radius:50%;background:var(--teal);color:#F5F1E8;display:grid;place-items:center;font-size:18px;opacity:0;transform:scale(.6);transition:all .35s var(--ease)}
+.card:hover::after{opacity:1;transform:none}
+
+/* reel */
+.reel-band{background:none;border:0}
+.reel-band .wrap{background:var(--teal);border-radius:clamp(24px,4vw,40px);padding-block:clamp(36px,5vw,64px);color:#F5F1E8;position:relative;overflow:hidden;max-width:calc(var(--wrap) + 32px)}
+.reel-band .wrap::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;top:-380px;left:-200px;background:radial-gradient(circle,rgba(227,169,93,.35),transparent 65%);pointer-events:none}
+.reel-band .sec-head p{color:#C9D8D1}
+.reel-band .sec-label{background:rgba(245,241,232,.08);border-color:rgba(245,241,232,.18);color:#F5F1E8}
+.reel-band .sec-label span{background:#E3A95D;color:var(--deep)}
+.reel-band .grad{color:#E3A95D}
+.reel-band .player{box-shadow:0 40px 80px -40px rgba(0,0,0,.6);border:1px solid rgba(227,169,93,.3)}
+.reel-band .reel-list button{background:rgba(245,241,232,.06);border-color:rgba(245,241,232,.14);color:#F5F1E8}
+.reel-band .reel-list button[aria-current="true"],.reel-band .reel-list button:hover{border-color:#E3A95D}
+.reel-band .reel-list small{color:#C9D8D1}
+.reel-band .wrap{padding-inline:clamp(18px,4vw,56px)}
+@media (max-width:600px){.reel-band .wrap{border-radius:24px;margin-inline:10px}}
+
+/* services: spotlight cards */
+.services{gap:16px;background:none;border:0;border-radius:0;overflow:visible}
+.svc{position:relative;background:var(--navy);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 26px;overflow:hidden;isolation:isolate;transition:transform .45s var(--ease),border-color .3s}
+.svc::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(227,169,93,.28),transparent 60%);opacity:0;transition:opacity .4s}
+.svc:hover{transform:translateY(-4px);border-color:rgba(3,68,52,.3)}
+.svc:hover::before{opacity:1}
+.svc-ico{width:58px;height:58px;border-radius:16px;background:var(--teal);color:#F5F1E8;display:grid;place-items:center;margin-bottom:6px}
+.svc-ico svg{width:32px;height:32px}
+.svc h3{font-size:22px}
+.steps{margin-top:clamp(40px,6vw,64px);gap:16px}
+.step{background:var(--navy);border:1px solid var(--line);border-radius:var(--r-md);padding:58px 22px 24px}
+.step::before{top:20px;inset-inline-start:22px;font-size:14px;color:#B5772A}
+.step::after{display:none}
+
+/* CTA + contact */
+.cta-card{position:relative;overflow:hidden;background:var(--teal);color:#F5F1E8;border-radius:clamp(26px,4vw,44px);padding:clamp(32px,6vw,80px) clamp(20px,5vw,64px)}
+.cta-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 70% at 50% -10%,rgba(227,169,93,.45),transparent 60%),radial-gradient(40% 50% at 100% 100%,rgba(11,92,71,.9),transparent 70%)}
+.cta-top{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
+.pill-badge.on-dark{background:rgba(245,241,232,.08);border-color:rgba(245,241,232,.2);color:#F5F1E8;box-shadow:none}
+.cta-top h2{font-size:clamp(38px,6.4vw,84px);font-weight:700;line-height:1.12;margin:22px 0 16px}
+.cta-top .grad{color:#E3A95D}
+.cta-top .sub{color:#C9D8D1;font-size:18px;max-width:46ch}
+.cta-top .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.btn-light{background:#F5F1E8;color:var(--teal);font-weight:700}
+.btn-light:hover{background:#fff;transform:translateY(-2px)}
+.contact-grid{margin-top:clamp(40px,6vw,64px);align-items:start}
+.cta-card .ch{background:rgba(245,241,232,.06);border-color:rgba(245,241,232,.16)}
+.cta-card .ch svg{color:#E3A95D}
+.cta-card .ch small{color:#C9D8D1}
+.cta-card .ch button{color:#F5F1E8;border-color:rgba(245,241,232,.25)}
+.cta-card form.brief{background:var(--navy);color:var(--fg);border:0}
+.channels{margin-top:0}
+@media (max-width:520px){.cta-card{padding:30px 16px}}
+
+/* ticker + footer */
+.ticker{border-block:1px solid var(--line);margin-top:clamp(60px,8vw,100px)}
+footer{border-top:0;margin-top:0;overflow:hidden}
+.foot-big{font-family:var(--f-latin);font-weight:700;font-size:clamp(40px,11.2vw,160px);line-height:1;letter-spacing:-.02em;text-align:center;direction:ltr;padding-top:40px;background:linear-gradient(180deg,var(--teal),rgba(3,68,52,.08));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;white-space:nowrap}
+.foot-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:24px 34px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:block;padding-block:0}
+.foot-links{display:flex;gap:18px}
+.foot-links a{text-decoration:none;color:var(--teal)}
+.foot-links a:hover{color:#B5772A}
+@media (max-width:600px){.foot-row{flex-direction:column;text-align:center;padding-bottom:90px}}
 </style>
 <template id="tpl"><div class="site" dir="rtl" lang="ar">
 
 <header class="hdr">
-  <div class="wrap">
+  <div class="hdr-pill">
     <a class="brand" href="#top" aria-label="خليل ديزاين، الرئيسية">
       <img class="logo" src="/media/logo.png" alt="" width="278" height="360">
       <span class="wordmark tagmark"><span class="tm-ar">بساطة مبتكرة</span><span class="tm-en">INNOVATIVE SIMPLICITY</span></span>
     </a>
     <nav class="nav" id="nav">
+      <a href="#about">من أنا</a>
       <a href="#works">الأعمال</a>
       <a href="#reel">الفيديو</a>
       <a href="#services">الخدمات</a>
-      <a href="#about">من أنا</a>
       <a href="#reviews" id="navReviews" hidden>آراء العملاء</a>
       <a href="#contact">تواصل</a>
     </nav>
-    <a class="btn btn-primary" href="#contact">اطلب تصميمك</a>
+    <a class="btn btn-gold hdr-cta" href="#contact">اطلب تصميمك</a>
     <button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false" aria-controls="nav">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
     </button>
   </div>
 </header>
 
+<a class="wa-float" href="https://wa.me/970597051506" target="_blank" rel="noopener" aria-label="تواصل على واتساب">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"></path></svg>
+  <span>للتواصل</span>
+</a>
+
 <main id="top">
 <section class="hero">
   <canvas id="facets" aria-hidden="true"></canvas>
-  <figure class="hero-film" id="heroFilm" hidden>
-      <video id="heroVid" muted loop playsinline preload="metadata" aria-label="من أعمالي"></video>
-      <button type="button" id="heroSound"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"></path></svg><span>شغّل الصوت</span></button>
-    </figure>
-  <div class="wrap">
-    <div class="hero-copy">
-    <div class="eyebrow">Graphic Design · AI Video</div>
-    <h1 style="margin-top:22px">تصاميم <span class="grad">تلفت النظر</span>، وفيديوهات تبقى في الذاكرة.</h1>
-    <p class="lede">أنا خليل الغرابلي، مصمم جرافيك ومبدع بصري وصانع فيديو بالذكاء الاصطناعي. أبني هويات بصرية ومحتوى سوشال ميديا وإعلانات متحركة للعلامات التجارية التي تريد أن تُرى.</p>
-    <div class="ctas">
+  <div class="hero-glow" aria-hidden="true"><i></i><i></i><b></b></div>
+  <div class="wrap hero-copy">
+    <span class="pill-badge"><i></i>متاح لمشاريع جديدة</span>
+    <h1 class="split" data-split>تصاميم <span class="grad">تلفت النظر</span> وفيديوهات تبقى في الذاكرة</h1>
+    <p class="lede up">أنا خليل الغرابلي، مصمم جرافيك وصانع فيديو بالذكاء الاصطناعي. أبني هويات بصرية ومحتوى سوشال ميديا وإعلانات متحركة للعلامات اللي بدها تنشاف.</p>
+    <div class="ctas up">
       <a class="btn btn-gold" href="#contact">اطلب تصميمك
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
       </a>
-      <a class="btn btn-primary" href="#works">شاهد أعمالي
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-      </a>
+      <a class="btn btn-ghost" href="#works">شاهد أعمالي</a>
     </div>
-    <div class="hero-meta">
-      <span><i></i>هويات بصرية وشعارات</span>
-      <span><i></i>محتوى سوشال ميديا</span>
-      <span><i></i>فيديو وإعلانات AI</span>
+  </div>
+  <div class="logo-strip up" id="logoStrip" hidden>
+    <small>علامات صمّمت لها</small>
+    <div class="marq"><div class="marq-track" id="logoTrack"></div></div>
+  </div>
+  <div class="wrap">
+    <figure class="hero-film" id="heroFilm" hidden>
+      <video id="heroVid" muted loop playsinline preload="metadata" aria-label="من أعمالي"></video>
+      <button type="button" id="heroSound"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"></path></svg><span>شغّل الصوت</span></button>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-label up"><span>01</span>من أنا</div>
+    <div class="about">
+      <div class="portrait up">
+        <canvas id="portrait" aria-hidden="true"></canvas>
+        <img src="/media/khalil.webp" alt="خليل الغرابلي" width="760" height="1203" loading="lazy">
+        <div class="portrait-tag"><b>خليل الغرابلي</b><small>Graphic Designer · AI Video</small></div>
+      </div>
+      <div class="about-text">
+        <p class="scrub" data-scrub>مصمم جرافيك ومبدع بصري، بحوّل الأفكار لتصاميم مؤثرة بتجمع بين الإبداع والرسالة والهوية. بشتغل على المحتوى الإعلاني والهويات البصرية والموشن جرافيك وفيديو الذكاء الاصطناعي، وبركّز على التفاصيل الصغيرة اللي بتعطي كل مشروع طابعه الخاص.</p>
+        <p class="about-sub up">التصميم الناجح مش بس ألوان وأشكال حلوة. هو طريقة ذكية لتوصيل رسالتك، وبناء الثقة، وترك انطباع ما بينتسى.</p>
+        <div class="tools up">
+          <span>Photoshop</span><span>Illustrator</span><span>After Effects</span><span>Premiere Pro</span><span>Midjourney</span><span>Runway</span><span>Kling</span><span>CapCut</span>
+        </div>
+      </div>
     </div>
+    <div class="stats" id="stats">
+      <div class="stat up"><b><em>+</em><span data-n="8">8</span></b><span>سنوات خبرة</span></div>
+      <div class="stat up"><b><em>+</em><span data-n="0" id="statWorks">0</span></b><span>عمل منشور بالموقع</span></div>
+      <div class="stat up"><b><em>+</em><span data-n="10">10</span></b><span>علامة تجارية اشتغلت معها</span></div>
     </div>
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track" id="ticker"></div>
-</div>
+<section class="gallery" aria-label="لمحة من الأعمال" id="gallery" hidden>
+  <div class="marq g-row"><div class="marq-track" id="galA"></div></div>
+  <div class="marq g-row rev"><div class="marq-track" id="galB"></div></div>
+</section>
 
 <section class="sec" id="works">
   <div class="wrap">
+    <div class="sec-label up"><span>02</span>الأعمال</div>
     <div class="sec-head">
-      <div>
-        <div class="eyebrow">Selected Work</div>
-        <h2>أعمال مختارة</h2>
-      </div>
-      <div class="filters" role="group" aria-label="تصفية الأعمال" id="filters"></div>
+      <h2 class="split" data-split>أعمال <span class="grad">صُنعت بعناية</span></h2>
+      <p class="up">مختارات من الهويات والسوشال ميديا والتغليف وفيديو الذكاء الاصطناعي. اضغط على أي عمل لتشوف تفاصيله.</p>
     </div>
+    <div class="filters up" role="group" aria-label="تصفية الأعمال" id="filters"></div>
     <div class="grid" id="grid"></div>
   </div>
 </section>
 
 <section class="sec reel-band" id="reel">
   <div class="wrap">
+    <div class="sec-label up"><span>03</span>الفيديو</div>
     <div class="sec-head">
-      <div>
-        <div class="eyebrow">AI Showreel</div>
-        <h2>فيديو بالذكاء الاصطناعي</h2>
-      </div>
-      <p>إعلانات منتجات، مشاهد سينمائية، وريلز قصيرة. من الفكرة والسيناريو إلى التوليد والمونتاج النهائي.</p>
+      <h2 class="split" data-split>فيديو <span class="grad">بالذكاء الاصطناعي</span></h2>
+      <p class="up">إعلانات منتجات، مشاهد سينمائية، وريلز قصيرة. من الفكرة والسيناريو إلى التوليد والمونتاج النهائي.</p>
     </div>
-    <div class="player reveal" id="player">
+    <div class="player up" id="player">
       <video id="reelVideo" playsinline="" muted="" loop="" preload="metadata"></video>
       <div class="overlay">
         <div class="reel-title">
@@ -510,127 +724,86 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 
 <section class="sec" id="services">
   <div class="wrap">
+    <div class="sec-label up"><span>04</span>الخدمات</div>
     <div class="sec-head">
-      <div>
-        <div class="eyebrow">Services</div>
-        <h2>كيف أساعد علامتك</h2>
-      </div>
-      <p>خدمة متكاملة من أول فكرة لآخر ملف تسليم، بجودة جاهزة للطباعة والنشر.</p>
+      <h2 class="split" data-split>كل اللي تحتاجه علامتك <span class="grad">بمكان واحد</span></h2>
+      <p class="up">خدمة متكاملة من أول فكرة لآخر ملف تسليم، بجودة جاهزة للطباعة والنشر.</p>
     </div>
-    <div class="services reveal">
-      <article class="svc">
-        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 6h14v14H6z" fill="#9FB0A8"></path><path d="M24 6l14 14H24z" fill="#034434"></path><path d="M6 24h14L6 38z" fill="#034434" opacity=".6"></path><circle cx="31" cy="31" r="7" fill="#E6D3B3"></circle></svg>
+    <div class="services">
+      <article class="svc up">
+        <span class="svc-ico"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 6h14v14H6z" fill="currentColor" opacity=".35"></path><path d="M24 6l14 14H24z" fill="currentColor"></path><path d="M6 24h14L6 38z" fill="currentColor" opacity=".6"></path><circle cx="31" cy="31" r="7" fill="#E3A95D"></circle></svg></span>
         <h3>هوية بصرية</h3>
-        <p>شعار، ألوان، خطوط، ودليل استخدام يجعل علامتك متناسقة في كل مكان.</p>
+        <p>شعار، ألوان، خطوط، ودليل استخدام يخلي علامتك متناسقة بكل مكان.</p>
         <div class="tags"><span class="tag">شعارات</span><span class="tag">دليل الهوية</span><span class="tag">قرطاسية</span></div>
       </article>
-      <article class="svc">
-        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="6" width="32" height="32" rx="8" fill="none" stroke="#034434" stroke-width="2.5"></rect><path d="M6 28l10-9 8 7 6-5 8 7v2a8 8 0 01-8 8H14a8 8 0 01-8-8z" fill="#9FB0A8"></path><circle cx="30" cy="14" r="3.5" fill="#E6D3B3"></circle></svg>
+      <article class="svc up">
+        <span class="svc-ico"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="6" width="32" height="32" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"></rect><path d="M6 28l10-9 8 7 6-5 8 7v2a8 8 0 01-8 8H14a8 8 0 01-8-8z" fill="currentColor" opacity=".45"></path><circle cx="30" cy="14" r="3.5" fill="#E3A95D"></circle></svg></span>
         <h3>سوشال ميديا</h3>
         <p>بوستات، ستوريز وكاروسيل بهوية ثابتة تخلي حسابك مميز وسهل التعرف عليه.</p>
         <div class="tags"><span class="tag">إنستغرام</span><span class="tag">حملات</span><span class="tag">قوالب</span></div>
       </article>
-      <article class="svc">
-        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="10" width="36" height="24" rx="5" fill="#9FB0A8"></rect><path d="M19 16l9 6-9 6z" fill="#E6D3B3"></path><path d="M4 38h36" stroke="#034434" stroke-width="2.5" stroke-linecap="round"></path><circle cx="14" cy="38" r="3" fill="#034434"></circle></svg>
+      <article class="svc up">
+        <span class="svc-ico"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="10" width="36" height="24" rx="5" fill="currentColor" opacity=".45"></rect><path d="M19 16l9 6-9 6z" fill="#E3A95D"></path><path d="M4 38h36" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path><circle cx="14" cy="38" r="3" fill="currentColor"></circle></svg></span>
         <h3>فيديو بالذكاء الاصطناعي</h3>
         <p>إعلانات ومشاهد مولّدة بأدوات AI حديثة، مع مونتاج وصوت وموسيقى.</p>
         <div class="tags"><span class="tag">إعلانات</span><span class="tag">ريلز</span><span class="tag">موشن</span></div>
       </article>
-      <article class="svc">
-        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 4h18l8 8v28H10z" fill="#9FB0A8"></path><path d="M28 4v8h8z" fill="#E6D3B3"></path><path d="M16 22h14M16 28h14M16 34h8" stroke="#034434" stroke-width="2.5" stroke-linecap="round"></path></svg>
-        <h3>مطبوعات وإعلانات</h3>
-        <p>بوسترات، منيوهات، بروشورات ولوحات إعلانية جاهزة للطباعة بدقة عالية.</p>
-        <div class="tags"><span class="tag">بوستر</span><span class="tag">منيو</span><span class="tag">رول أب</span></div>
+      <article class="svc up">
+        <span class="svc-ico"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 4h18l8 8v28H10z" fill="currentColor" opacity=".45"></path><path d="M28 4v8h8z" fill="#E3A95D"></path><path d="M16 22h14M16 28h14M16 34h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path></svg></span>
+        <h3>مطبوعات وتغليف</h3>
+        <p>بوسترات، منيوهات، بروشورات وأغلفة منتجات جاهزة للطباعة بدقة عالية.</p>
+        <div class="tags"><span class="tag">بوستر</span><span class="tag">تغليف</span><span class="tag">رول أب</span></div>
       </article>
     </div>
+    <div class="steps">
+      <div class="step up"><h3>نفهم الفكرة</h3><p>نحكي عن مشروعك وجمهورك والهدف، وبجهز ملخص واضح.</p></div>
+      <div class="step up"><h3>الاتجاه البصري</h3><p>مود بورد واتجاهين أو ثلاثة لتختار الأقرب لك.</p></div>
+      <div class="step up"><h3>التنفيذ والتعديل</h3><p>بطوّر الاتجاه المختار بالتفاصيل، مع جولات تعديل متفق عليها.</p></div>
+      <div class="step up"><h3>التسليم</h3><p>ملفات نهائية بكل الصيغ والمقاسات، جاهزة للنشر والطباعة.</p></div>
+    </div>
   </div>
 </section>
 
-<section class="sec" style="padding-top:0">
+<section class="sec" id="reviews" hidden>
   <div class="wrap">
+    <div class="sec-label up"><span>05</span>آراء العملاء</div>
     <div class="sec-head">
-      <div>
-        <div class="eyebrow">Process</div>
-        <h2>مراحل العمل</h2>
-      </div>
-      <p>خطوات واضحة تعرف فيها وين وصلنا بكل مرحلة.</p>
-    </div>
-    <div class="steps reveal">
-      <div class="step"><h3>نفهم الفكرة</h3><p>نحكي عن مشروعك وجمهورك والهدف من التصميم، وأجهز ملخص واضح.</p></div>
-      <div class="step"><h3>الاتجاه البصري</h3><p>أقدم لك مود بورد واتجاهين أو ثلاثة للتصميم لتختار الأقرب لك.</p></div>
-      <div class="step"><h3>التنفيذ والتعديل</h3><p>أطور الاتجاه المختار بالتفاصيل، مع جولات تعديل متفق عليها.</p></div>
-      <div class="step"><h3>التسليم</h3><p>ملفات نهائية بكل الصيغ والمقاسات، جاهزة للنشر والطباعة.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="about" style="padding-top:0">
-  <div class="wrap about">
-    <div class="portrait reveal">
-      <canvas id="portrait" aria-hidden="true"></canvas>
-      <img src="/media/khalil.webp" alt="خليل الغرابلي" width="760" height="1203" loading="lazy">
-    </div>
-    <div>
-      <div class="eyebrow">About</div>
-      <h2>أنا خليل الغرابلي</h2>
-      <p>مصمم جرافيك ومبدع بصري، أعمل على تحويل الأفكار إلى تصاميم مؤثرة تجمع بين الإبداع، والرسالة، والهوية البصرية.</p>
-      <p>أهتم بتصميم المحتوى الإعلاني، والهويات البصرية، والتصاميم الرقمية، والموشن جرافيك، مع التركيز على التفاصيل التي تصنع الفرق وتمنح كل مشروع طابعه الخاص.</p>
-      <p>أؤمن أن التصميم الناجح ليس مجرد ألوان وأشكال جميلة، بل وسيلة ذكية لإيصال الرسائل، وبناء الثقة، وترك انطباع لا يُنسى.</p>
-      <p>هدفي هو تحويل أفكارك إلى أعمال بصرية تحكي قصتك، وتُبرز هويتك، وتساعدك على الوصول إلى جمهورك بتميّز.</p>
-      <div class="tools">
-        <span>Photoshop</span><span>Illustrator</span><span>After Effects</span><span>Premiere Pro</span><span>Midjourney</span><span>Runway</span><span>Kling</span><span>CapCut</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="stats" style="padding-top:0">
-  <div class="wrap">
-    <div class="stats reveal">
-      <div class="stat"><b><em>+</em><span data-n="8">8</span></b><span>سنوات خبرة</span></div>
-      <div class="stat"><b><em>+</em><span data-n="0" id="statWorks">0</span></b><span>عمل منشور بالموقع</span></div>
-      <div class="stat"><b><em>+</em><span data-n="10">10</span></b><span>علامة تجارية اشتغلت معها</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="reviews" style="padding-top:0" hidden>
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="eyebrow">Testimonials</div>
-        <h2>آراء العملاء</h2>
-      </div>
-      <p>كلام عملاء اشتغلت معهم، زي ما وصلني.</p>
+      <h2 class="split" data-split>كلام <span class="grad">عملائي</span></h2>
+      <p class="up">كلام عملاء اشتغلت معهم، زي ما وصلني.</p>
     </div>
     <div class="quotes" id="quoteList"></div>
   </div>
 </section>
 
-<section class="sec" id="contact" style="padding-top:0">
+<section class="sec" id="contact">
   <div class="wrap">
-    <div class="contact">
+    <div class="cta-card up">
+      <div class="cta-glow" aria-hidden="true"></div>
+      <div class="cta-top">
+        <span class="pill-badge on-dark"><i></i>خلّينا نشتغل سوا</span>
+        <h2 class="split" data-split>عندك مشروع؟ <span class="grad">خلّيه يبان صح</span></h2>
+        <p class="sub">احكيلي عن فكرتك وبرد عليك بأقرب وقت بعرض سعر ومدة تنفيذ.</p>
+        <div class="ctas">
+          <a class="btn btn-gold" href="https://wa.me/970597051506" target="_blank" rel="noopener">راسلني على واتساب</a>
+          <a class="btn btn-light" href="#brief">عبّي طلب التصميم</a>
+        </div>
+      </div>
       <div class="contact-grid">
-        <div>
-          <div class="eyebrow">Contact</div>
-          <h2>جاهز نبدأ مشروعك؟</h2>
-          <p class="sub">احكيلي عن فكرتك وبرد عليك بأقرب وقت بعرض سعر ومدة تنفيذ.</p>
-          <div class="channels">
-            <div class="ch">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"></path></svg>
-              <div><small>واتساب</small><b id="waNum">+970 59 705 1506</b></div>
-              <button data-copy="waNum">نسخ</button>
-            </div>
-            <div class="ch">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 6h18v12H3z M3 7l9 6 9-6"></path></svg>
-              <div><small>البريد الإلكتروني</small><b id="mail">k.aqsa1980@gmail.com</b></div>
-              <button data-copy="mail">نسخ</button>
-            </div>
-            <div class="ch">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"></circle><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"></circle></svg>
-              <div><small>إنستغرام</small><b id="ig">@khalil.design</b></div>
-              <button data-copy="ig">نسخ</button>
-            </div>
+        <div class="channels">
+          <div class="ch">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"></path></svg>
+            <div><small>واتساب</small><b id="waNum">+970 59 705 1506</b></div>
+            <button data-copy="waNum">نسخ</button>
+          </div>
+          <div class="ch">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 6h18v12H3z M3 7l9 6 9-6"></path></svg>
+            <div><small>البريد الإلكتروني</small><b id="mail">k.aqsa1980@gmail.com</b></div>
+            <button data-copy="mail">نسخ</button>
+          </div>
+          <div class="ch">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"></circle><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"></circle></svg>
+            <div><small>إنستغرام</small><b id="ig">@khalil.design</b></div>
+            <button data-copy="ig">نسخ</button>
           </div>
         </div>
         <form class="brief" id="brief" novalidate="">
@@ -647,9 +820,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
             </div>
           </div>
           <div class="field"><label for="fMsg">احكيلي عن فكرتك</label><textarea id="fMsg" name="msg" placeholder="اسم المشروع، المطلوب، والموعد المناسب لك"></textarea></div>
-          <button class="btn btn-primary" type="submit" style="justify-content:center">
-            أرسل الطلب على واتساب
-          </button>
+          <button class="btn btn-primary" type="submit" style="justify-content:center">أرسل الطلب على واتساب</button>
           <span class="wa-out" id="waOut" role="status"></span>
         </form>
       </div>
@@ -658,13 +829,25 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 </section>
 </main>
 
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker"></div>
+</div>
+
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="خليل ديزاين">
-      <img class="logo" src="/media/logo.png" alt="" width="278" height="360" style="height:40px">
-      <span class="wordmark tagmark sm"><span class="tm-ar">بساطة مبتكرة</span><span class="tm-en">INNOVATIVE SIMPLICITY</span></span>
-    </a>
-    <span>© 2026 خليل ديزاين. جميع الحقوق محفوظة.</span>
+    <div class="foot-big" aria-hidden="true">KHALIL DESIGN</div>
+    <div class="foot-row">
+      <a class="brand" href="#top" aria-label="خليل ديزاين">
+        <img class="logo" src="/media/logo.png" alt="" width="278" height="360" style="height:40px">
+        <span class="wordmark tagmark sm"><span class="tm-ar">بساطة مبتكرة</span><span class="tm-en">INNOVATIVE SIMPLICITY</span></span>
+      </a>
+      <nav class="foot-links" aria-label="روابط">
+        <a href="https://instagram.com/khalil.design" target="_blank" rel="noopener">إنستغرام</a>
+        <a href="https://wa.me/970597051506" target="_blank" rel="noopener">واتساب</a>
+        <a href="#top">للأعلى ↑</a>
+      </nav>
+      <span>© 2026 خليل ديزاين. جميع الحقوق محفوظة.</span>
+    </div>
   </div>
 </footer>
 
@@ -964,7 +1147,49 @@ function renderStats(){const n=$('#statWorks');n.dataset.n=DATA.works.length+DAT
 new IntersectionObserver((es,o)=>es.forEach(en=>{if(!en.isIntersecting)return;o.disconnect();
  document.querySelectorAll('.stat [data-n]').forEach(n=>{const T=+n.dataset.n;n.dataset.done=1;if(reduce){n.textContent=T;return}const t0=performance.now();
   (function f(t){const p=Math.min(1,(t-t0)/1400);n.textContent=Math.round(T*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)})}),{threshold:.3}).observe($('#stats'));
-function renderAll(){renderWorks();paintAll();renderReels();renderHeroFilm();renderQuotes();renderStats()}
+/* ---------- studio layer: marquees, word reveals, scroll effects ---------- */
+document.documentElement.classList.add('js');
+function splitWords(el){
+ if(el.dataset.done)return;el.dataset.done=1;let i=0;
+ const walk=n=>{[...n.childNodes].forEach(c=>{
+  if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.append(p);return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=p;f.append(s)});c.replaceWith(f)}
+  else if(c.nodeType===1)walk(c)})};
+ walk(el)}
+document.querySelectorAll('[data-split],[data-scrub]').forEach(splitWords);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.up,.split').forEach(el=>io.observe(el));
+/* fallback: never leave content hidden if observers are slow */
+setTimeout(()=>document.querySelectorAll('.hero .up,.hero .split').forEach(el=>el.classList.add('in')),60);
+
+function renderStrips(){
+ const W=DATA.works.filter(w=>w.img);
+ const logos=W.filter(w=>/شعار/.test(w.cat||'')||/شعار/.test(w.title||''));
+ const strip=$('#logoStrip');strip.hidden=logos.length<3;
+ if(logos.length>=3){const reps=Math.max(2,Math.ceil(14/logos.length));let L=[];for(let k=0;k<reps;k++)L=L.concat(logos);
+  $('#logoTrack').innerHTML=[...L,...L].map(w=>`<span class="logo-chip" title="${esc(w.title)}"><img src="${esc(w.img)}" alt="" loading="lazy"></span>`).join('');
+  $('#logoTrack').style.setProperty('--dur',(L.length*3.2)+'s')}
+ const pics=W.filter(w=>!logos.includes(w));const gal=$('#gallery');gal.hidden=pics.length<4;
+ if(pics.length>=4){const half=Math.ceil(pics.length/2),A=pics.slice(0,half),B=pics.slice(half).concat(pics.slice(0,Math.max(0,half-(pics.length-half))));
+  const tiles=a=>[...a,...a].map(w=>`<span class="g-tile"><img src="${esc(w.img)}" alt="" loading="lazy"></span>`).join('');
+  $('#galA').innerHTML=tiles(A);$('#galB').innerHTML=tiles(B)}
+}
+
+/* header state + active nav link */
+const hdr=$('.hdr'),secs=['about','works','reel','services','reviews','contact'].map(id=>document.getElementById(id));
+const scrubs=[...document.querySelectorAll('[data-scrub]')].map(el=>({el,w:[...el.querySelectorAll('.w')]}));
+let ticking=false;
+function onScroll(){ticking=false;const y=scrollY,vh=innerHeight;
+ hdr.classList.toggle('scrolled',y>30);
+ let cur='';secs.forEach(s=>{if(s&&!s.hidden&&s.getBoundingClientRect().top<vh*.4)cur=s.id});
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+ const f=$('#heroFilm');if(f&&!f.hidden&&!reduce){const r=f.getBoundingClientRect(),p=Math.min(1,Math.max(0,1-(r.top-vh*.15)/(vh*.75)));f.style.setProperty('--s',(.88+.12*p).toFixed(3))}
+ scrubs.forEach(({el,w})=>{const r=el.getBoundingClientRect(),p=reduce?1:Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const n=Math.round(p*w.length);w.forEach((s,i)=>s.classList.toggle('lit',i<n))});
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll,{passive:true});
+/* spotlight that follows the pointer on service cards */
+document.querySelectorAll('.svc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+function renderAll(){renderWorks();paintAll();renderReels();renderHeroFilm();renderQuotes();renderStats();renderStrips();onScroll()}
 function buildHTML(){
  const reset=(document.head.querySelector('style')||{}).textContent||'';
  const data=JSON.stringify(DATA).replace(/</g,'\\u003c');
@@ -1231,7 +1456,7 @@ initAdmin();
 
 /* ---------- boot ---------- */
 function drawAll(){heroInit();heroDraw(0);paintAll();portrait()}
-renderWorks();renderReels();renderHeroFilm();renderStats();
+renderWorks();renderReels();renderHeroFilm();renderStats();renderStrips();onScroll();
 try{const f=localStorage.getItem('kd-filter');const b=f&&f!=='all'&&filters.querySelector(`[data-f="${f}"]`);if(b)b.click()}catch(_){}
 drawAll();
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{drawAll();if(!reduce)requestAnimationFrame(heroLoop)});

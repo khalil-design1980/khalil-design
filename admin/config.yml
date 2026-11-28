@@ -44,6 +44,14 @@ collections:
                 value_field: "cats.*.label"
                 display_fields: ["cats.*.label"]
               - { label: الصورة, name: img, widget: image, required: false, hint: "JPG أو PNG أو WEBP. يفضّل أقل من 2 ميغا." }
+              - label: "صفحات الكتيب أو البروفايل (لحد 6)"
+                name: pages
+                widget: list
+                required: false
+                max: 6
+                collapsed: false
+                hint: "للكتيبات والبروفايلات: الصورة فوق هي الغلاف، وهون بتضيف الصفحات الداخلية بالترتيب. الزائر بيقلّب بينهم."
+                field: { label: صفحة, name: page, widget: image }
               - { label: "فيديو بدل الصورة", name: video, widget: file, required: false, hint: "MP4 لحد 20 ميغا." }
               - { label: "صورة غلاف الفيديو", name: poster, widget: image, required: false }
               - label: مقاس الفيديو

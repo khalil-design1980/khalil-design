@@ -1,6 +1,20 @@
 {
   "works": [
     {
+      "ratio": "auto",
+      "year": "2026",
+      "title": "COMPANY BROCHURE",
+      "cat": "بروفايلات وكتيبات",
+      "img": "/media/01.jpg",
+      "pages": [
+        "/media/02.jpg",
+        "/media/03.jpg",
+        "/media/04.jpg",
+        "/media/05.jpg",
+        "/media/06.jpg"
+      ]
+    },
+    {
       "img": "",
       "ratio": "9:16",
       "client": "رزان محمد بالخير",

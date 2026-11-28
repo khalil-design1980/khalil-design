@@ -467,9 +467,13 @@ body{background:var(--ink)}
 .hero-meta{display:none}
 .hero .hero-copy{max-width:none}
 
-/* K logo (2026-11-28) */
-.hdr .tagmark{display:none}
-@media (max-width:600px){.hdr .brand .logo{height:34px}}
+/* K logo (2026-11-28): tagline small, centred under the KHALIL DESIGN wordmark */
+.hdr .brand{--lh:36px;flex-direction:column;align-items:flex-start;gap:3px}
+.hdr .brand .logo{height:var(--lh)}
+.hdr .tagmark{width:calc(var(--lh)*1149/320);border:0;padding:0}
+.hdr .tagmark .tm-ar{font-size:12px;line-height:1;letter-spacing:.02em;color:var(--muted);text-align:center}
+.hdr .tagmark .tm-en{display:none}
+@media (max-width:600px){.hdr .brand{--lh:28px;gap:2px}.hdr .tagmark .tm-ar{font-size:10px}}
 /* logo marquee */
 .logo-strip{position:relative;z-index:1;margin-top:clamp(56px,7vw,84px)}
 .logo-strip small{display:block;font-size:13px;color:var(--muted);margin-bottom:16px}

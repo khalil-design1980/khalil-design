@@ -476,18 +476,6 @@ body{background:var(--ink)}
 .hdr .tagmark .tm-ar{font-size:12px;line-height:1;letter-spacing:.02em;color:var(--muted);text-align:center}
 .hdr .tagmark .tm-en{display:none}
 @media (max-width:600px){.hdr .brand{--lh:28px;gap:2px}.hdr .tagmark .tm-ar{font-size:10px}}
-/* brochure card (2026-11-29): wide card, cover fills, page strip under it */
-.grid{grid-auto-flow:row dense;align-items:start}
-.card.book{grid-column:span 2}
-@media (max-width:560px){.card.book{grid-column:auto}}
-.card.book .thumb{aspect-ratio:16/9}
-.card.book .thumb img.main{object-fit:cover}
-.card.book .thumb img.blur{display:none}
-.pg-strip{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;padding-inline:2px}
-.pg-strip span{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--ink);border:1px solid var(--line)}
-.pg-strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
-.card.book:hover .pg-strip span:hover img{transform:scale(1.08)}
-.pg-strip b{position:absolute;inset:0;display:grid;place-items:center;background:rgba(3,68,52,.7);color:#F5F1E8;font-size:15px}
 /* brochure viewer (2026-11-29): pages get the full width, details in a slim bar under them */
 .lb-box:has(.lb-media.book){width:min(1480px,100%);grid-template-columns:minmax(0,1fr)}
 .lb-box:has(.lb-media.book) .lb-media{order:-1;height:min(76vh,900px);min-height:0}
@@ -1075,12 +1063,11 @@ function renderWorks(){
  if(current!=='all'&&!WORKS.some(w=>w.cat===current))current='all';
  filters.innerHTML=CATS().filter(([k])=>k==='all'||WORKS.some(w=>w.cat===k)).map(([k,l])=>`<button type="button" data-f="${esc(k)}" aria-pressed="${k===current}">${esc(l)}<small>${k==='all'?WORKS.length:WORKS.filter(w=>w.cat===k).length}</small></button>`).join('');
  grid.innerHTML=WORKS.map((w,i)=>`
- <button class="card${w.pages&&w.pages.length&&!w.video?' book':''}" type="button" data-i="${i}" data-cat="${esc(w.cat)}" aria-label="${esc(w.title)}"${current==='all'||w.cat===current?'':' hidden'}>
+ <button class="card" type="button" data-i="${i}" data-cat="${esc(w.cat)}" aria-label="${esc(w.title)}"${current==='all'||w.cat===current?'':' hidden'}>
   <div class="thumb">
    ${w.video?`<video src="${esc(w.poster?w.video:vsrc(w.video))}"${w.poster?` poster="${esc(w.poster)}"`:''} muted loop playsinline preload="${w.poster?'none':'metadata'}"></video><span class="play-dot"><svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z" fill="#034434"/></svg></span>`:w.img?`<img class="blur" src="${esc(w.img)}" alt="" aria-hidden="true" loading="lazy"><img class="main" src="${esc(w.img)}" alt="${esc(w.title)}" loading="lazy">`:`<canvas></canvas>`}
    <span class="badge ${w.video?'vid':''}">${esc(catName(w.cat))}</span>${w.pages&&w.pages.length?`<span class="badge pages">📖 ${w.pages.length+(w.img?1:0)} صفحات</span>`:''}
   </div>
-  ${w.pages&&w.pages.length&&!w.video?`<div class="pg-strip" style="--n:${Math.min(w.pages.length,5)}">${w.pages.slice(0,5).map((p,j)=>`<span><img src="${esc(p)}" alt="" loading="lazy">${j===4&&w.pages.length>5?`<b>+${w.pages.length-5}</b>`:''}</span>`).join('')}</div>`:''}
   <div class="card-info"><h3>${esc(w.title)}</h3><span>${esc(w.year)}</span></div>
  </button>`).join('');
  grid.hidden=!WORKS.length;
